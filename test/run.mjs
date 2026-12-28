@@ -66,4 +66,7 @@ if (pool) {
 await pool?.end();
 console.log(`\n${report.pass} passed, ${report.fail} failed`);
 if (report.fail) { console.log('\nfailures:'); for (const f of report.failures) console.log('  ' + f); }
-process.exit(report.fail ? 1 : 0);
+// Windows asserts inside libuv when a process exits while a piped stdout is still draining,
+// so let the loop end on its own; only force it if something is still holding it open.
+process.exitCode = report.fail ? 1 : 0;
+setTimeout(() => process.exit(process.exitCode), 2000).unref();

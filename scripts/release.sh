@@ -17,8 +17,12 @@ check() {
   step "What would be published"
   npm publish --dry-run 2>&1 | grep -E 'name:|version:|total files|package size'
   step "Working tree"
-  [ -z "$(git status --porcelain)" ] || die "uncommitted changes; commit them first"
-  echo "clean at $(git rev-parse --short HEAD)"
+  # A git that cannot run must not read as "nothing to commit": take its exit status, not just its output.
+  local dirty head
+  dirty=$(git status --porcelain) || die "cannot read the working tree: git failed"
+  [ -z "$dirty" ] || die "uncommitted changes; commit them first"
+  head=$(git rev-parse --short HEAD) || die "cannot read HEAD: git failed"
+  echo "clean at $head"
 }
 
 push() {
