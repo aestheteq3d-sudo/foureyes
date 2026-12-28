@@ -4,6 +4,14 @@
   "description": "Approvals for agents. Wrap a dangerous function; a human says yes before it runs.",
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aestheteq3d-sudo/foureyes.git"
+  },
+  "homepage": "https://github.com/aestheteq3d-sudo/foureyes#readme",
+  "bugs": {
+    "url": "https://github.com/aestheteq3d-sudo/foureyes/issues"
+  },
   "main": "./src/index.mjs",
   "types": "./types/index.d.ts",
   "bin": {
@@ -45,6 +53,7 @@
     "bin",
     "docs",
     "README.md",
+    "CHANGELOG.md",
     "LICENSE"
   ],
   "engines": {
