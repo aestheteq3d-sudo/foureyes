@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "strict": true, "noEmit": true, "target": "es2022",
+    "module": "nodenext", "moduleResolution": "nodenext", "types": ["node"],
+    "paths": { "foureyes": ["./types/index.d.ts"], "foureyes/*": ["./types/*.d.ts"] }
+  },
+  "include": ["types/**/*.ts", "test/types-check.ts"]
+}
