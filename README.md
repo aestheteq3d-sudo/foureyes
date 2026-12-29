@@ -13,7 +13,7 @@
 <p align="center">
   <a href="https://www.npmjs.com/package/foureyes"><img alt="npm version" src="https://img.shields.io/npm/v/foureyes.svg"></a>
   <a href="https://github.com/aestheteq3d-sudo/foureyes/actions/workflows/ci.yml"><img alt="ci status" src="https://github.com/aestheteq3d-sudo/foureyes/actions/workflows/ci.yml/badge.svg"></a>
-  <a href="LICENSE"><img alt="license" src="https://img.shields.io/npm/l/foureyes.svg"></a>
+  <a href="LICENSE"><img alt="license: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
 </p>
 
 Named after the four-eyes principle: nothing consequential happens on one pair of eyes alone.
