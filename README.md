@@ -2,6 +2,10 @@
 
 **Approvals for agents.** Wrap a dangerous function; a human says yes before it runs.
 
+[![npm](https://img.shields.io/npm/v/foureyes.svg)](https://www.npmjs.com/package/foureyes)
+[![ci](https://github.com/aestheteq3d-sudo/foureyes/actions/workflows/ci.yml/badge.svg)](https://github.com/aestheteq3d-sudo/foureyes/actions/workflows/ci.yml)
+[![license](https://img.shields.io/npm/l/foureyes.svg)](LICENSE)
+
 Named after the four-eyes principle: nothing consequential happens on one pair of eyes alone.
 
 ```js
@@ -32,7 +36,7 @@ Each has its own state format and its own resume call, so approval logic cannot 
 them, and the awkward parts — double clicks, crashes, timeouts, who may say yes — get rewritten
 badly every time. This is that, written once, for any framework or none.
 
-![The waiting list](docs/pending.png)
+![Three requests waiting: two with Approve and Deny buttons, and a third marked "Not yours to decide"](https://raw.githubusercontent.com/aestheteq3d-sudo/foureyes/main/docs/pending.png)
 
 ## Install
 
@@ -136,7 +140,7 @@ channel is down. A notifier is just a function; writing your own takes five line
 
 ## The approval page
 
-![Confirming one request](docs/confirm.png)
+![The confirm page for one request, showing who asked, who may decide, the arguments, and a single "Yes, approve it" button](https://raw.githubusercontent.com/aestheteq3d-sudo/foureyes/main/docs/confirm.png)
 
 `approvalServer({ gate, links, identify, slackSigningSecret })` serves four things: the waiting
 list at `/`, the confirm page at `/r/:token`, the Slack interaction endpoint at `/slack`, and

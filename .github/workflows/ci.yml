@@ -1,0 +1,63 @@
+# Runs on every push and pull request, not only on tags. Three of this project's bugs reached
+# main because a check ran on one platform, or in one already-populated node_modules, and the
+# difference only showed up later: a bin entry npm dropped on Windows, a Postgres suite that
+# skipped silently when `pg` was absent, and contention tests pointed at a pool that had never
+# connected. Each is cheap to catch here and expensive to catch at release.
+
+name: ci
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: foureyes_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm test
+        env:
+          FOUREYES_REQUIRE_POSTGRES: '1'
+          PGHOST: localhost
+          PGPORT: '5432'
+          PGUSER: postgres
+          PGPASSWORD: postgres
+          PGDATABASE: foureyes_test
+      - run: npx tsc -p tsconfig.json
+      # What would actually be published, including the checks that the manifest survives
+      # packing and that the CLI is still in the tarball.
+      - run: ./scripts/release.sh check
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm test
+      - run: npx tsc -p tsconfig.json
+      - run: bash scripts/release.sh check
+        shell: bash
