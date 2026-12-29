@@ -40,7 +40,9 @@ badly every time. This is that, written once, for any framework or none.
 npm install foureyes
 ```
 
-Node 20+. No required dependencies. `pg` only if you use the Postgres store.
+Node 20+. No required dependencies. `pg` only if you use the Postgres store. The SQLite
+store needs Node 22.5+, where `node:sqlite` arrived; the core, the memory store and the
+Postgres store do not, and nothing imports SQLite unless you ask for it.
 
 ## Start
 
@@ -221,5 +223,20 @@ MIT.
 
 Every path runs the checks first, refuses an unclean tree, refuses a version already on npm, and
 asks you to type the package name before anything permanent happens.
+
+That is the path for the first publish. After it, releases run from CI instead:
+
+```
+git tag v0.1.1 && git push --tags
+```
+
+`.github/workflows/release.yml` runs the suite on Linux against a real Postgres and again on
+Windows, then publishes with `--provenance`. npm records a signed attestation tying the tarball
+to this repository, this commit and that workflow run, so anyone installing the package can
+check it was built from the source they can read.
+
+It needs one setting, once: on npmjs.com, under the package's settings, add a trusted publisher
+for this repository and the `release.yml` workflow. After that no npm token is stored here and
+no one-time password is asked for at release time.
 
 Set `FOUREYES_SECRET` in whatever runs the server, or links stop working at every restart.

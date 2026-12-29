@@ -1,0 +1,85 @@
+# Publishes a tagged version to npm with provenance: a signed attestation, recorded by npm,
+# tying the published tarball to this repository, this commit and this workflow run. Anyone
+# installing the package can check that what they got was built from the source they can read.
+#
+# Provenance requires `id-token: write` and a publish that runs here rather than on a laptop.
+# Authentication is npm's trusted publishing (OIDC), configured once on the package settings
+# page at npmjs.com: no token is stored in this repository, and no second factor is prompted.
+#
+# Tests run on Linux and on Windows before anything is published. That is not ceremony: the
+# two platforms disagree, and shipping from Windows once stripped the package's own CLI.
+
+name: release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: foureyes_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      # FOUREYES_REQUIRE_POSTGRES turns a missing database into a failure. Without it the
+      # suite skips those fifty checks and still reports success, which in CI is a green
+      # tick over work that never ran.
+      - run: npm test
+        env:
+          FOUREYES_REQUIRE_POSTGRES: '1'
+          PGHOST: localhost
+          PGPORT: '5432'
+          PGUSER: postgres
+          PGPASSWORD: postgres
+          PGDATABASE: foureyes_test
+      - run: npx tsc -p tsconfig.json
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      # No Postgres service here: service containers are Linux-only. The other backends and
+      # every platform-sensitive path still run.
+      - run: npm test
+      - run: npx tsc -p tsconfig.json
+
+  publish:
+    needs: [linux, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+      - run: npm ci
+      # Trusted publishing needs npm 11.5.1 or newer; pin forward rather than trust the
+      # version that happens to ship with the runner's Node.
+      - run: npm install -g npm@latest
+      - run: npm publish --provenance --access public

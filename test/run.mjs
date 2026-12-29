@@ -37,7 +37,21 @@ try {
   backends.push({ name: 'postgres', durable: true,
     reset: async () => { await pool.query('TRUNCATE requests, votes, delegations CASCADE'); },
     connect: async () => postgresStore({ pool, schema: false }) });
-} catch (e) { console.log(`\n(skipping postgres: ${e.message.split('\n')[0]})`); }
+} catch (e) {
+  const why = e.message.split('\n')[0];
+  // A Pool exists from the moment it is constructed, before anything has connected, and the
+  // contention section further down tests `pool` to decide whether Postgres is there. Clear it,
+  // or an unreachable server turns into failures instead of a skip.
+  await pool?.end().catch(() => {});
+  pool = undefined;
+  // Locally, no Postgres just means fewer backends. In CI it means fifty checks silently
+  // did not run, and the suite still says it passed. Make that a failure where it matters.
+  if (process.env.FOUREYES_REQUIRE_POSTGRES) {
+    console.error(`\npostgres was required but is unavailable: ${why}`);
+    process.exit(1);
+  }
+  console.log(`\n(skipping postgres: ${why})`);
+}
 
 for (const b of backends) {
   console.log(`\n== ${b.name} ==`);
