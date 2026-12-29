@@ -76,3 +76,7 @@ cut off in a feed.
 GitHub has no API for this image. It is uploaded by hand, once, under
 Settings > General > Social preview, and it does not live in the repository's git history
 the way these PNGs do.
+
+`social-dark.png` is the one uploaded to the repository. Both are kept, because the card
+GitHub serves is not visible in git and a later change would otherwise have no record of
+which of the two it replaced.
