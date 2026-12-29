@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<!-- Source for docs/banner-light.png and docs/banner-dark.png. Render with:
+     msedge --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=2
+            --window-size=1200,260 --screenshot=<out>.png "file:///<this file>[?dark]"
+     See docs/art/README.md. -->
+<html><head><meta charset="utf-8"><title>foureyes banner</title><style>
+  :root{ --bg:#fff; --ink:#15181c; --dim:#5b6472; --accent:#1f9d6b; --rule:#e5e8ec; }
+  html.dark{ --bg:#0d1117; --ink:#e6edf3; --dim:#8b949e; --accent:#3fb950; --rule:#21262d; }
+  html,body{margin:0;padding:0;background:var(--bg)}
+  .wrap{width:1200px;height:260px;box-sizing:border-box;display:flex;flex-direction:column;
+        align-items:center;justify-content:center;background:var(--bg);
+        font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .eyes{display:flex;gap:46px;margin-bottom:22px}
+  .pair{display:flex;gap:16px}
+  .word{font-size:62px;font-weight:700;letter-spacing:-2.2px;color:var(--ink);line-height:1}
+  .word b{color:var(--accent);font-weight:700}
+  .tag{margin-top:16px;font-size:19px;color:var(--dim);letter-spacing:.2px}
+  .rule{margin-top:26px;width:132px;height:2px;background:var(--rule);border-radius:2px}
+</style></head><body>
+<div class="wrap">
+  <div class="eyes">
+    <div class="pair">
+      <svg width="50" height="32" viewBox="0 0 50 32"><path d="M2 16 Q25 2 48 16 Q25 30 2 16 Z" fill="none" stroke-width="2.5" stroke-linejoin="round" style="stroke:var(--ink)"/><circle cx="25" cy="16" r="5.8" style="fill:var(--ink)"/></svg>
+      <svg width="50" height="32" viewBox="0 0 50 32"><path d="M2 16 Q25 2 48 16 Q25 30 2 16 Z" fill="none" stroke-width="2.5" stroke-linejoin="round" style="stroke:var(--ink)"/><circle cx="25" cy="16" r="5.8" style="fill:var(--ink)"/></svg>
+    </div>
+    <div class="pair">
+      <svg width="50" height="32" viewBox="0 0 50 32"><path d="M2 16 Q25 2 48 16 Q25 30 2 16 Z" fill="none" stroke-width="2.5" stroke-linejoin="round" style="stroke:var(--accent)"/><circle cx="25" cy="16" r="5.8" style="fill:var(--accent)"/></svg>
+      <svg width="50" height="32" viewBox="0 0 50 32"><path d="M2 16 Q25 2 48 16 Q25 30 2 16 Z" fill="none" stroke-width="2.5" stroke-linejoin="round" style="stroke:var(--accent)"/><circle cx="25" cy="16" r="5.8" style="fill:var(--accent)"/></svg>
+    </div>
+  </div>
+  <div class="word">four<b>eyes</b></div>
+  <div class="tag">a human says yes before it runs</div>
+  <div class="rule"></div>
+</div>
+<script>if (location.search.indexOf('dark') >= 0) document.documentElement.className = 'dark';</script>
+</body></html>

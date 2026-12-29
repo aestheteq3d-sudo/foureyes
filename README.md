@@ -1,10 +1,20 @@
-# foureyes
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/aestheteq3d-sudo/foureyes/main/docs/banner-dark.png">
+    <img src="https://raw.githubusercontent.com/aestheteq3d-sudo/foureyes/main/docs/banner-light.png" width="720"
+         alt="foureyes - approvals for agents. A human says yes before it runs.">
+  </picture>
+</p>
 
-**Approvals for agents.** Wrap a dangerous function; a human says yes before it runs.
+<p align="center">
+  <strong>Approvals for agents.</strong> Wrap a dangerous function; a human says yes before it runs.
+</p>
 
-[![npm](https://img.shields.io/npm/v/foureyes.svg)](https://www.npmjs.com/package/foureyes)
-[![ci](https://github.com/aestheteq3d-sudo/foureyes/actions/workflows/ci.yml/badge.svg)](https://github.com/aestheteq3d-sudo/foureyes/actions/workflows/ci.yml)
-[![license](https://img.shields.io/npm/l/foureyes.svg)](LICENSE)
+<p align="center">
+  <a href="https://www.npmjs.com/package/foureyes"><img alt="npm version" src="https://img.shields.io/npm/v/foureyes.svg"></a>
+  <a href="https://github.com/aestheteq3d-sudo/foureyes/actions/workflows/ci.yml"><img alt="ci status" src="https://github.com/aestheteq3d-sudo/foureyes/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="license" src="https://img.shields.io/npm/l/foureyes.svg"></a>
+</p>
 
 Named after the four-eyes principle: nothing consequential happens on one pair of eyes alone.
 
@@ -19,6 +29,14 @@ await refund({ amount: 90000 }, { requester: 'support-agent' });
 ```
 
 That call pauses until someone decides. Nothing else in your code changes.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/aestheteq3d-sudo/foureyes/main/docs/flow-dark.png">
+    <img src="https://raw.githubusercontent.com/aestheteq3d-sudo/foureyes/main/docs/flow-light.png" width="900"
+         alt="Four steps. One, the agent calls and the call pauses before anything runs. Two, the request gets an identity derived from the tool, the arguments and the requester, so a restart finds the same request. Three, a human decides, over Slack, email or the CLI, through a signed link that only acts on POST. Four, the call resumes under one atomic claim, so it never runs twice. Approved means the wrapped function runs exactly once; denied or expired means the call throws.">
+  </picture>
+</p>
 
 ## Why this exists
 
