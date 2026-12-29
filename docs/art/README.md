@@ -51,3 +51,28 @@ Colours match the approval page in `src/server.mjs`: green for approve, red for 
 `pending.png` and `confirm.png` are the approval page itself, captured from a running
 server rather than mocked up. None of these files ship in the npm package; `files` in
 `package.json` keeps the tarball to source, types, the binary and the three text files.
+
+## The social preview card
+
+`social.html` makes `social-light.png` and `social-dark.png`: the 1280x640 card GitHub
+shows when the repository is linked in Slack, X, iMessage and the like. It renders at
+scale 1, not 2, because GitHub caps that upload at 1MB and a 2560x1280 PNG can exceed it.
+
+```bash
+"$EDGE" --headless=new --disable-gpu --hide-scrollbars \
+        --window-size=1280,640 --screenshot=docs/social-light.png \
+        "file://$PWD/docs/art/social.html"
+
+"$EDGE" --headless=new --disable-gpu --hide-scrollbars \
+        --window-size=1280,640 --screenshot=docs/social-dark.png \
+        "file://$PWD/docs/art/social.html?dark"
+```
+
+Link previews crop to several different aspect ratios depending on who is rendering them,
+so the card keeps everything that matters well inside the middle and leaves the border
+empty on purpose. It looks like wasted space in the file and is the reason nothing gets
+cut off in a feed.
+
+GitHub has no API for this image. It is uploaded by hand, once, under
+Settings > General > Social preview, and it does not live in the repository's git history
+the way these PNGs do.
