@@ -15,7 +15,7 @@
   "main": "./src/index.mjs",
   "types": "./types/index.d.ts",
   "bin": {
-    "foureyes": "./bin/foureyes.mjs"
+    "foureyes": "bin/foureyes.mjs"
   },
   "exports": {
     ".": {

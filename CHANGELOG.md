@@ -24,3 +24,7 @@ First version.
   store; Postgres leaves the pool alone, because the host supplied it.
 - The expiry test drove its fake clock 50 ms at a time across a two-hour deadline: 144,000 polls,
   each one a full sweep. It now steps a minute at a time.
+- The `bin` path lost its leading `./`. npm rewrites that prefix away before publishing, and the
+  two platforms disagree about what to do next: on Linux the entry is cleaned and kept, on Windows
+  it is judged invalid and dropped. Publishing from Windows would have shipped a package with no
+  `foureyes` command and only a warning in the middle of the upload to say so.
