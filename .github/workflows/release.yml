@@ -40,10 +40,10 @@ jobs:
         with:
           node-version: '24'
       - run: npm ci
-      # FOUREYES_REQUIRE_POSTGRES turns a missing database into a failure. Without it the
-      # suite skips those fifty checks and still reports success, which in CI is a green
-      # tick over work that never ran.
-      - run: npm test
+      # The same gate CI applies: tests, types, what npm would pack, and the packed tarball
+      # installed and used. FOUREYES_REQUIRE_POSTGRES turns a missing database into a failure
+      # rather than fifty checks quietly not running.
+      - run: ./scripts/release.sh check
         env:
           FOUREYES_REQUIRE_POSTGRES: '1'
           PGHOST: localhost
@@ -51,7 +51,6 @@ jobs:
           PGUSER: postgres
           PGPASSWORD: postgres
           PGDATABASE: foureyes_test
-      - run: npx tsc -p tsconfig.json
 
   windows:
     runs-on: windows-latest
@@ -63,8 +62,8 @@ jobs:
       - run: npm ci
       # No Postgres service here: service containers are Linux-only. The other backends and
       # every platform-sensitive path still run.
-      - run: npm test
-      - run: npx tsc -p tsconfig.json
+      - run: bash scripts/release.sh check
+        shell: bash
 
   publish:
     needs: [linux, windows]

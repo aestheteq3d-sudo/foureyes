@@ -3,6 +3,10 @@
 # difference only showed up later: a bin entry npm dropped on Windows, a Postgres suite that
 # skipped silently when `pg` was absent, and contention tests pointed at a pool that had never
 # connected. Each is cheap to catch here and expensive to catch at release.
+#
+# Both jobs run scripts/release.sh check and nothing else, so the gate CI applies is the same
+# one a release applies: tests, types, what npm would actually pack, and the packed tarball
+# installed into an empty directory and used.
 
 name: ci
 
@@ -30,23 +34,21 @@ jobs:
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
+    env:
+      # Job-wide, not per-step: setting these on one step and not the next is how the gate
+      # ended up running fifty fewer checks than the step beside it.
+      FOUREYES_REQUIRE_POSTGRES: '1'
+      PGHOST: localhost
+      PGPORT: '5432'
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      PGDATABASE: foureyes_test
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
       - run: npm ci
-      - run: npm test
-        env:
-          FOUREYES_REQUIRE_POSTGRES: '1'
-          PGHOST: localhost
-          PGPORT: '5432'
-          PGUSER: postgres
-          PGPASSWORD: postgres
-          PGDATABASE: foureyes_test
-      - run: npx tsc -p tsconfig.json
-      # What would actually be published, including the checks that the manifest survives
-      # packing and that the CLI is still in the tarball.
       - run: ./scripts/release.sh check
 
   windows:
@@ -57,7 +59,7 @@ jobs:
         with:
           node-version: '24'
       - run: npm ci
-      - run: npm test
-      - run: npx tsc -p tsconfig.json
+      # Service containers are Linux-only, so no Postgres here and the suite says so. Every
+      # other backend, and every platform-sensitive path, still runs.
       - run: bash scripts/release.sh check
         shell: bash
